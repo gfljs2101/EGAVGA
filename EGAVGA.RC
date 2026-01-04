@@ -1,0 +1,37 @@
+#define OCR_NORMAL      1
+#define OCR_IBEAM       2
+#define OCR_WAIT        3
+#define OCR_CROSS       4
+#define OCR_UPARROW     8
+#define OCR_SIZE        9
+#define OCR_ICON        10
+
+#define OIC_SAMPLE      1
+#define OIC_NOTE        2
+#define OIC_BOMB        3
+
+OCR_NORMAL      cursor  PRELOAD FIXED   IMPURE  normal.cur
+OCR_IBEAM       cursor  PRELOAD FIXED   IMPURE  ibeam.cur
+OCR_WAIT        cursor  PRELOAD FIXED   IMPURE  wait.cur
+OCR_CROSS       cursor  PRELOAD FIXED   IMPURE  cross.cur
+OCR_UPARROW     cursor  PRELOAD FIXED   IMPURE  uparrow.cur
+OCR_SIZE        cursor  PRELOAD FIXED   IMPURE  size.cur
+OCR_ICON        cursor  PRELOAD FIXED   IMPURE  icon.cur
+
+OIC_SAMPLE      icon    PRELOAD FIXED   IMPURE  sample.ico
+OIC_NOTE        icon    PRELOAD FIXED   IMPURE  note.ico
+OIC_BOMB        icon    PRELOAD FIXED   IMPURE  bomb.ico
+
+rgarrow         bitmap  PRELOAD FIXED   IMPURE  rgarrow.bmp
+lfarrow         bitmap  PRELOAD FIXED   IMPURE  lfarrow.bmp
+check           bitmap  PRELOAD FIXED   IMPURE  check.bmp
+btsize          bitmap  PRELOAD FIXED   IMPURE  btsize.bmp
+uparrow         bitmap  PRELOAD FIXED   IMPURE  uparrow.bmp
+dnarrow         bitmap  PRELOAD FIXED   IMPURE  dnarrow.bmp
+size            bitmap  PRELOAD FIXED   IMPURE  size.bmp
+close           bitmap  PRELOAD FIXED   IMPURE  close.bmp
+btntypes        bitmap  PRELOAD FIXED   IMPURE  btntypes.bmp
+
+config          oembin  PRELOAD FIXED   IMPURE  config.bin
+fonts           oembin  PRELOAD FIXED   IMPURE  fonts.bin
+

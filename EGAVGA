@@ -1,0 +1,189 @@
+inquire.obj:    inquire.asm
+        masm -z-t-Ml-b63 inquire;
+
+setmode.obj:   setmode.asm
+        masm -z-t-Ml-b63 setmode;
+
+enable.obj:   enable.asm
+        masm -z-t-Ml-b63 enable;
+
+disable.obj:   disable.asm
+        masm -z-t-Ml-b63 disable;
+
+chkstk.obj:   chkstk.asm
+        masm -z-t-Ml-b63 chkstk;
+
+cursors.obj:   cursors.asm
+        masm -z-t-Ml-b63 cursors;
+
+control.obj:   control.asm
+        masm -z-t-Ml-b63 control;
+
+fb.obj:   fb.asm
+        masm -z-t-Ml-b63 fb;
+
+charwdth.obj:   charwdth.asm fontseg.inc
+        masm -z-t-Ml-b63 charwdth;
+
+dither.obj:     dither.asm
+        masm -z-t-Ml-b63 dither;
+
+robject.obj:    robject.asm
+        masm -z-t-Ml-b63 robject;
+
+enum.obj:       enum.asm         
+        masm -z-t-Ml-b63 enum;
+
+colorinf.obj:   colorinf.asm
+        masm -z-t-Ml-b63 colorinf;
+
+pixel.obj:   pixel.asm
+        masm -DDEBUG -z-t-Ml-b63 pixel;
+
+cblt.obj:                    cblt.asm           \
+		             genlocal.blt	\
+		             genconst.blt	\
+		             gendata.blt	\
+		             ropdefs.blt	\
+		             roptable.blt	\
+			     clrlocal.blt	\
+			     clrconst.blt	\
+			     clrdata.blt	\
+			     devlocal.blt	\
+			     devconst.blt	\
+			     devdata.blt
+        masm -DDEBUG -z-t-Ml-b63 cblt;
+
+output.obj:   output.asm
+        masm -DDEBUG -z-t-Ml-b63 output;
+
+scanlr.obj:   scanlr.asm
+        masm -DDEBUG -z-t-Ml-b63 scanlr;
+
+egainit.obj: egainit.asm
+        masm -DDEBUG -z-t-Ml-b63 egainit;
+
+egastate.obj:   egastate.asm
+        masm -DDEBUG -z-t-Ml-b63 egastate;
+
+scanline.obj:   scanline.asm
+        masm -DDEBUG -z-t-Ml-b63 scanline;
+
+polyline.obj:   polyline.asm polyline.inc plylocal.inc
+        masm -DDEBUG -z-t-Ml-b63 polyline;
+
+plysolid.obj:   plysolid.asm polyline.inc plylocal.inc polyline.mac
+        masm -DDEBUG -z-t-Ml-b63 plysolid;
+
+polybitm.obj:   polybitm.asm polyline.inc plylocal.inc polyline.mac
+        masm -DDEBUG -z-t-Ml-b63 polybitm;
+
+polystyl.obj:   polystyl.asm polyline.inc plylocal.inc polyline.mac
+        masm -DDEBUG -z-t-Ml-b63 polystyl;
+
+strblt.obj:   strblt.asm   strblt.inc fontseg.inc
+        masm -DDEBUG -z-t-Ml-b63 strblt;
+
+buildstr.obj:   buildstr.asm strblt.inc fontseg.inc
+        masm -DDEBUG -z-t-Ml-b63 buildstr;
+
+smartfix.obj:   smartfix.asm strblt.inc fontseg.inc
+        masm -DDEBUG -z-t-Ml-b63 smartfix;
+
+smartpro.obj:   smartpro.asm strblt.inc fontseg.inc
+        masm -DDEBUG -z-t-Ml-b63 smartpro;
+
+ssb.obj:   ssb.asm
+        masm -DDEBUG -z-t-Ml-b63 ssb;
+
+3xswitch.obj:   3xswitch.asm
+        masm -DDEBUG -z-t-Ml-b63 3xswitch;
+
+bitblt.obj:	                bitblt.asm	\
+		                genlocal.blt	\
+		                genconst.blt	\
+		                gendata.blt	\
+		                ropdefs.blt	\
+		                roptable.blt	\
+			        clrlocal.blt	\
+			        clrconst.blt	\
+			        clrdata.blt	\
+			        pdevice.blt	\
+			        pattern.blt	\
+			        copydev.blt	\
+			        devlocal.blt	\
+			        devconst.blt	\
+			        computey.blt	\
+			        special.blt	\
+                                exit.blt        \
+                                cursor.inc
+        masm -z-t-Ml-b63 bitblt;
+
+egacursr.obj:   cursor.asm egamemd.inc cursor.inc
+        masm -DEGAHIRES -z-t-Ml-b63 cursor,egacursr;
+
+vgacursr.obj:   cursor.asm egamemd.inc cursor.inc
+        masm -DVGA -z-t-Ml-b63 cursor,vgacursr;
+
+egahires.obj:	egahires.asm
+        masm -DEGAHIRES -z-t-Ml-b63 egahires;
+
+vga.obj:        vga.asm
+        masm -DVGA -z-t-Ml-b63 vga;
+
+ega.exe: egahires.def egahires.lnk            \
+                         egahires.obj          egacursr.obj     \
+		         bitblt.obj				\
+		         egastate.obj	       cblt.obj 	\
+		         pixel.obj	       polystyl.obj	\
+		         output.obj	       polyline.obj	\
+		         plysolid.obj	       polybitm.obj	\
+		         strblt.obj	       buildstr.obj	\
+		         smartfix.obj	       smartpro.obj	\
+		         scanline.obj	       scanlr.obj	\
+		         ssb.obj	       egainit.obj	\
+		         3xswitch.obj				\
+		         robject.obj	       colorinf.obj	\
+		         enum.obj				\
+		         control.obj           cursors.obj	\
+		         inquire.obj           setmode.obj	\
+                         dither.obj            disable.obj      \
+		         enable.obj            chkstk.obj	\
+		         charwdth.obj          fb.obj
+    link4x @egahires.lnk
+	command /c copy ega.exe resource\display.exe
+    command /c cd resource
+    make resource
+    command /c copy displayr.exe ..\ega.exe
+	command /c del displayr.exe
+    command /c cd ..
+    mapsym ega
+
+
+vga.exe:            vga.def vga.lnk                \
+                         vga.obj               vgacursr.obj     \
+		         bitblt.obj				\
+		         egastate.obj	       cblt.obj 	\
+		         pixel.obj	       polystyl.obj	\
+		         output.obj	       polyline.obj	\
+		         plysolid.obj	       polybitm.obj	\
+		         strblt.obj	       buildstr.obj	\
+		         smartfix.obj	       smartpro.obj	\
+		         scanline.obj	       scanlr.obj	\
+		         ssb.obj	       egainit.obj	\
+		         3xswitch.obj				\
+		         robject.obj	       colorinf.obj	\
+		         enum.obj				\
+		         control.obj           cursors.obj	\
+		         inquire.obj           setmode.obj	\
+                         dither.obj            disable.obj      \
+		         enable.obj            chkstk.obj	\
+		         charwdth.obj          fb.obj
+    link4x @vga.lnk
+	command /c copy vga.exe resource\display.exe
+    command /c cd resource
+    make resource
+    command /c copy displayr.exe ..\vga.exe
+	command /c del displayr.exe
+    command /c cd ..
+    mapsym vga  
